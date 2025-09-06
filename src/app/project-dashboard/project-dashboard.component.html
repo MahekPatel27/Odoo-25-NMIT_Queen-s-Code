@@ -1,0 +1,176 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>{{ workspace.name }} - Project Dashboard</h2>
+    <button mat-icon-button (click)="refreshDashboard()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" (click)="refreshDashboard()">
+      Retry
+    </button>
+  </div>
+
+  <div *ngIf="dashboard && !isLoading" class="dashboard-content">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon total">
+              <mat-icon>assignment</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboard.totalTasks }}</h3>
+              <p>Total Tasks</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon completed">
+              <mat-icon>check_circle</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboard.completedTasks }}</h3>
+              <p>Completed</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon in-progress">
+              <mat-icon>work</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboard.inProgressTasks }}</h3>
+              <p>In Progress</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon todo">
+              <mat-icon>pending</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboard.todoTasks }}</h3>
+              <p>To Do</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Progress Section -->
+    <div class="progress-section">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Project Progress</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="progress-content">
+            <div class="progress-info">
+              <h3>{{ dashboard.completionPercentage }}% Complete</h3>
+              <p>{{ dashboard.completedTasks }} of {{ dashboard.totalTasks }} tasks completed</p>
+            </div>
+            <div class="progress-bar-container">
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="dashboard.completionPercentage"
+                [color]="getProgressColor(dashboard.completionPercentage)">
+              </mat-progress-bar>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Task Distribution -->
+    <div class="task-distribution">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Task Distribution</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="distribution-chart">
+            <div class="distribution-item">
+              <div class="distribution-bar todo" [style.width.%]="dashboard.totalTasks > 0 ? (dashboard.todoTasks / dashboard.totalTasks) * 100 : 0">
+              </div>
+              <div class="distribution-label">
+                <span class="color-indicator todo"></span>
+                <span>To Do ({{ dashboard.todoTasks }})</span>
+              </div>
+            </div>
+            <div class="distribution-item">
+              <div class="distribution-bar in-progress" [style.width.%]="dashboard.totalTasks > 0 ? (dashboard.inProgressTasks / dashboard.totalTasks) * 100 : 0">
+              </div>
+              <div class="distribution-label">
+                <span class="color-indicator in-progress"></span>
+                <span>In Progress ({{ dashboard.inProgressTasks }})</span>
+              </div>
+            </div>
+            <div class="distribution-item">
+              <div class="distribution-bar completed" [style.width.%]="dashboard.totalTasks > 0 ? (dashboard.completedTasks / dashboard.totalTasks) * 100 : 0">
+              </div>
+              <div class="distribution-label">
+                <span class="color-indicator completed"></span>
+                <span>Completed ({{ dashboard.completedTasks }})</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="recent-activity">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Recent Activity</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list *ngIf="dashboard.recentActivity.length > 0; else noActivity">
+            <mat-list-item *ngFor="let activity of dashboard.recentActivity" class="activity-item">
+              <mat-icon matListItemIcon [color]="getActivityColor(activity.type)">
+                {{ getActivityIcon(activity.type) }}
+              </mat-icon>
+              <div matListItemTitle class="activity-description">
+                {{ activity.description }}
+              </div>
+              <div matListItemMeta class="activity-meta">
+                <span class="activity-user">{{ activity.userName }}</span>
+                <span class="activity-time">{{ formatTimestamp(activity.timestamp) }}</span>
+              </div>
+            </mat-list-item>
+          </mat-list>
+          
+          <ng-template #noActivity>
+            <div class="no-activity">
+              <mat-icon>history</mat-icon>
+              <p>No recent activity</p>
+            </div>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+

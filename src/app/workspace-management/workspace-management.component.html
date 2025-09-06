@@ -1,0 +1,92 @@
+<div class="workspace-management-container">
+  <div class="workspace-header">
+    <h1>SynergySphere Workspaces</h1>
+    <button mat-raised-button color="primary" (click)="openWorkspaceDialog()">
+      <mat-icon>add</mat-icon>
+      Create Workspace
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading workspaces...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" (click)="loadWorkspaces()">
+      Retry
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !error" class="workspaces-grid">
+    <mat-card 
+      *ngFor="let workspace of workspaces" 
+      class="workspace-card"
+      [style.border-left-color]="getWorkspaceColor(workspace)">
+      
+      <mat-card-header>
+        <div mat-card-avatar class="workspace-avatar" [style.background-color]="getWorkspaceColor(workspace)">
+          {{ workspace.name.charAt(0).toUpperCase() }}
+        </div>
+        <mat-card-title>{{ workspace.name }}</mat-card-title>
+        <mat-card-subtitle>Created {{ formatDate(workspace.createdAt) }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="workspace-description">{{ workspace.description }}</p>
+        
+        <div class="workspace-members">
+          <span class="members-label">Members:</span>
+          <mat-chip *ngFor="let member of workspace.members.slice(0, 3)" class="member-chip">
+            {{ member }}
+          </mat-chip>
+          <mat-chip *ngIf="workspace.members.length > 3" class="member-chip">
+            +{{ workspace.members.length - 3 }} more
+          </mat-chip>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button (click)="openWorkspace(workspace)">
+          <mat-icon>view_kanban</mat-icon>
+          Task Board
+        </button>
+        <button mat-button (click)="openDashboard(workspace)">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+        <button mat-icon-button [matMenuTriggerFor]="workspaceMenu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        
+        <mat-menu #workspaceMenu="matMenu">
+          <button mat-menu-item (click)="openWorkspaceDialog(workspace)">
+            <mat-icon>edit</mat-icon>
+            Edit Workspace
+          </button>
+          <button mat-menu-item (click)="openWorkspace(workspace)">
+            <mat-icon>view_kanban</mat-icon>
+            View Tasks
+          </button>
+          <button mat-menu-item (click)="openDashboard(workspace)">
+            <mat-icon>dashboard</mat-icon>
+            View Dashboard
+          </button>
+        </mat-menu>
+      </mat-card-actions>
+    </mat-card>
+
+    <div *ngIf="workspaces.length === 0" class="empty-state">
+      <mat-icon>workspaces</mat-icon>
+      <h3>No Workspaces Yet</h3>
+      <p>Create your first workspace to get started with SynergySphere</p>
+      <button mat-raised-button color="primary" (click)="openWorkspaceDialog()">
+        <mat-icon>add</mat-icon>
+        Create Your First Workspace
+      </button>
+    </div>
+  </div>
+</div>
+

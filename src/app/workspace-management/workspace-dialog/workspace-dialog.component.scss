@@ -1,0 +1,113 @@
+.workspace-dialog {
+  .dialog-content {
+    min-width: 500px;
+    max-width: 600px;
+    padding: 20px 0;
+
+    .full-width {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .color-selection {
+      margin-bottom: 20px;
+
+      .color-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .color-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .color-option {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          border: 2px solid transparent;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          position: relative;
+
+          &:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          }
+
+          &.selected {
+            border-color: #333;
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
+
+            &::after {
+              content: '✓';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              color: white;
+              font-weight: bold;
+              font-size: 14px;
+              text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+            }
+          }
+        }
+      }
+    }
+
+    .member-input {
+      margin-top: 8px;
+    }
+  }
+
+  .dialog-actions {
+    padding: 16px 0 0 0;
+    margin: 0;
+
+    button {
+      margin-left: 8px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .workspace-dialog {
+    .dialog-content {
+      min-width: unset;
+      width: 100%;
+
+      .color-options {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace-dialog {
+    .dialog-content {
+      padding: 16px 0;
+
+      .color-options .color-option {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    .dialog-actions {
+      flex-direction: column;
+      gap: 8px;
+
+      button {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  }
+}
+

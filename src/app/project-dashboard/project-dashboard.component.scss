@@ -1,0 +1,303 @@
+.dashboard-container {
+  padding: 20px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 0 10px;
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-weight: 500;
+  }
+}
+
+.loading-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0 0 16px 0;
+    color: #666;
+  }
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  .stat-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+
+      &.total {
+        background: #6c757d;
+      }
+
+      &.completed {
+        background: #28a745;
+      }
+
+      &.in-progress {
+        background: #007bff;
+      }
+
+      &.todo {
+        background: #ffc107;
+      }
+    }
+
+    .stat-info {
+      h3 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      p {
+        margin: 4px 0 0 0;
+        color: #666;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+.progress-section {
+  .progress-content {
+    .progress-info {
+      margin-bottom: 16px;
+
+      h3 {
+        margin: 0 0 4px 0;
+        font-size: 20px;
+        color: #333;
+      }
+
+      p {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+      }
+    }
+
+    .progress-bar-container {
+      width: 100%;
+    }
+  }
+}
+
+.task-distribution {
+  .distribution-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .distribution-item {
+      .distribution-bar {
+        height: 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        transition: width 0.3s ease;
+
+        &.todo {
+          background: #ffc107;
+        }
+
+        &.in-progress {
+          background: #007bff;
+        }
+
+        &.completed {
+          background: #28a745;
+        }
+      }
+
+      .distribution-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #333;
+
+        .color-indicator {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+
+          &.todo {
+            background: #ffc107;
+          }
+
+          &.in-progress {
+            background: #007bff;
+          }
+
+          &.completed {
+            background: #28a745;
+          }
+        }
+      }
+    }
+  }
+}
+
+.recent-activity {
+  .activity-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .activity-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .activity-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .activity-user {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+      }
+
+      .activity-time {
+        font-size: 11px;
+        color: #999;
+      }
+    }
+  }
+
+  .no-activity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    p {
+      margin: 0;
+      color: #999;
+      font-size: 14px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card .stat-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .stat-info h3 {
+      font-size: 20px;
+    }
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+
+    h2 {
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card .stat-content {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .activity-item .activity-meta {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+

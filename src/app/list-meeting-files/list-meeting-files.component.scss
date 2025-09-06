@@ -1,0 +1,36 @@
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;        /* allow items to wrap if small width */
+  gap: 1rem;              /* add space between columns */
+}
+
+.file-info {
+  flex: 1 1 60%;          /* take up 60% width, but allow shrinking */
+  min-width: 0;           /* fix text overflow in flexbox */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;       /* hide overflow */
+}
+
+.file-info strong {
+  white-space: nowrap;    /* prevent filename wrap */
+  overflow: hidden;
+  text-overflow: ellipsis; /* add ellipsis for long filenames */
+}
+
+.upload-time {
+  font-size: 0.85rem;
+  color: gray;
+  white-space: nowrap;
+}
+
+.file-actions {
+  flex: 0 0 auto;         /* don't shrink, keep buttons sized */
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}

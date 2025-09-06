@@ -1,0 +1,11 @@
+{
+  "id": "86894ba6-475a-4c61-83d7-4c051b55b0f3",
+  "originalFilename": "sampleangular.txt",
+  "uploadedAt": "2025-06-05T11:08:25.665Z",
+  "summary": "Meeting Transcript - Project Kickoff\r\n\r\nDate: June 1, 2025\r\nAttendees: Alice, Bob, Charlie\r\n\r\nAlice: Welcome everyone!  Today we will discuss the project goals and timelines. \r\n\r\nBob: I think we should prioritize the user authentication module first.",
+  "actionItems": [
+    "Note project deadline",
+    "Schedule next meeting"
+  ],
+  "fullTranscript": "Meeting Transcript - Project Kickoff\r\n\r\nDate: June 1, 2025\r\nAttendees: Alice, Bob, Charlie\r\n\r\nAlice: Welcome everyone! Today we will discuss the project goals and timelines.\r\n\r\nBob: I think we should prioritize the user authentication module first.\r\n\r\nCharlie: Agreed, and we also need to define the API endpoints clearly.\r\n\r\nAlice: Good points. Let's set deadlines: Authentication by June 15, API specs by June 10.\r\n\r\nBob: I'll start working on the database schema.\r\n\r\nCharlie: I'll draft the API documentation.\r\n\r\nAlice: Perfect! Let's reconvene next week to review progress.\r\n\r\nMeeting adjourned.\r\n"
+}

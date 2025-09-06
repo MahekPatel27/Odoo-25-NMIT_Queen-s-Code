@@ -1,0 +1,18 @@
+<mat-card class="upload-card">
+  <h2>Upload Meeting File</h2>
+
+  <div class="file-upload-wrapper">
+    <button mat-raised-button color="primary" (click)="fileInput.click()">Choose File</button>
+    <span *ngIf="fileName" class="file-name">{{ fileName }}</span>
+    <input type="file" (change)="onFileSelected($event)" #fileInput hidden />
+  </div>
+
+  <button
+    mat-raised-button
+    color="accent"
+    (click)="uploadFile()"
+    [disabled]="!selectedFileBase64 || isUploading"
+  >
+    {{ isUploading ? 'Uploading...' : 'Upload to Firestore' }}
+  </button>
+</mat-card>

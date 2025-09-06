@@ -1,0 +1,74 @@
+.task-dialog {
+  .dialog-content {
+    min-width: 500px;
+    max-width: 600px;
+    padding: 20px 0;
+
+    .full-width {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .half-width {
+      width: calc(50% - 8px);
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .tag-input {
+      margin-top: 8px;
+    }
+  }
+
+  .dialog-actions {
+    padding: 16px 0 0 0;
+    margin: 0;
+
+    button {
+      margin-left: 8px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .task-dialog {
+    .dialog-content {
+      min-width: unset;
+      width: 100%;
+
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+
+        .half-width {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .task-dialog {
+    .dialog-content {
+      padding: 16px 0;
+    }
+
+    .dialog-actions {
+      flex-direction: column;
+      gap: 8px;
+
+      button {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  }
+}
+

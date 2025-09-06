@@ -1,0 +1,42 @@
+<mat-card>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Ask a question</mat-label>
+      <input matInput formControlName="question" placeholder="e.g., What are the key takeaways?">
+    </mat-form-field>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Thinking...' : 'Ask AI' }}
+    </button>
+  </form>
+
+  <div class="mt-4" *ngIf="answer">
+    <h3>AI Answer:</h3>
+    <p>{{ answer }}</p>
+  </div>
+</mat-card>
+
+<!-- <mat-card class="mt-4">
+  <h3>Assign Task</h3>
+  <form [formGroup]="taskForm" (ngSubmit)="assignTask()">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Task</mat-label>
+      <input matInput formControlName="task" placeholder="e.g., Prepare summary report">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Assign To</mat-label>
+      <input matInput formControlName="assignedTo" placeholder="e.g., Riya Sharma">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Due Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="dueDate" placeholder="Pick a due date">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-flat-button color="accent" type="submit" [disabled]="taskForm.invalid">
+      Assign Task
+    </button>
+  </form>
+</mat-card> -->

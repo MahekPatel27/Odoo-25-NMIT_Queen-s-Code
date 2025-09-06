@@ -1,0 +1,86 @@
+<div class="workspace-dialog">
+  <h2 mat-dialog-title>
+    {{ isEditMode ? 'Edit Workspace' : 'Create New Workspace' }}
+  </h2>
+
+  <form [formGroup]="workspaceForm" (ngSubmit)="onSave()">
+    <mat-dialog-content class="dialog-content">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Workspace Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter workspace name">
+        <mat-error *ngIf="workspaceForm.get('name')?.hasError('required')">
+          Name is required
+        </mat-error>
+        <mat-error *ngIf="workspaceForm.get('name')?.hasError('minlength')">
+          Name must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea 
+          matInput 
+          formControlName="description" 
+          placeholder="Enter workspace description"
+          rows="3">
+        </textarea>
+        <mat-error *ngIf="workspaceForm.get('description')?.hasError('required')">
+          Description is required
+        </mat-error>
+        <mat-error *ngIf="workspaceForm.get('description')?.hasError('minlength')">
+          Description must be at least 10 characters
+        </mat-error>
+      </mat-form-field>
+
+      <div class="color-selection">
+        <label class="color-label">Workspace Color</label>
+        <div class="color-options">
+          <button
+            *ngFor="let color of workspaceColors"
+            type="button"
+            class="color-option"
+            [class.selected]="workspaceForm.get('color')?.value === color"
+            [style.background-color]="color"
+            (click)="selectColor(color)"
+            [attr.aria-label]="'Select color ' + color">
+          </button>
+        </div>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Team Members</mat-label>
+        <mat-chip-grid #chipGrid aria-label="Team Members">
+          <mat-chip-row 
+            *ngFor="let member of workspaceForm.get('members')?.value" 
+            (removed)="removeMember(member)">
+            {{ member }}
+            <button matChipRemove [attr.aria-label]="'remove ' + member">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+        </mat-chip-grid>
+        <input 
+          placeholder="Add team member email"
+          #memberInput
+          [matChipInputFor]="chipGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="addMember(memberInput)"
+          class="member-input">
+      </mat-form-field>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="dialog-actions">
+      <button mat-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit"
+        [disabled]="workspaceForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }} Workspace
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>
+

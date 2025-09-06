@@ -1,0 +1,25 @@
+.upload-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: #5a2a83;
+}
+
+.file-upload-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 12px;
+}
+
+.file-name {
+  font-style: italic;
+  color: #555;
+  max-width: 250px;
+  word-break: break-all;
+}

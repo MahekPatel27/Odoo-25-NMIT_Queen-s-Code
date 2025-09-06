@@ -1,0 +1,181 @@
+<div class="kanban-container">
+  <div class="kanban-header">
+    <h2>{{ workspace.name }} - Task Board</h2>
+    <button mat-raised-button color="primary" (click)="openTaskDialog()">
+      <mat-icon>add</mat-icon>
+      Add Task
+    </button>
+  </div>
+
+  <div class="kanban-board">
+    <!-- To Do Column -->
+    <div class="kanban-column">
+      <div class="column-header todo">
+        <h3>To Do</h3>
+        <span class="task-count">{{ todoTasks.length }}</span>
+      </div>
+      <div 
+        class="task-list" 
+        cdkDropList 
+        id="todo-container"
+        [cdkDropListData]="todoTasks"
+        (cdkDropListDropped)="onTaskDrop($event)"
+        cdkDropListSortingDisabled="false">
+        
+        <div 
+          *ngFor="let task of todoTasks" 
+          class="task-card"
+          cdkDrag
+          [cdkDragData]="task"
+          (click)="openTaskDialog(task)">
+          
+          <div class="task-header">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <mat-chip [color]="getPriorityColor(task.priority)" selected>
+              {{ task.priority }}
+            </mat-chip>
+          </div>
+          
+          <p class="task-description">{{ task.description }}</p>
+          
+          <div class="task-footer">
+            <div class="task-meta">
+              <span class="due-date" [class.overdue]="isOverdue(task)">
+                <mat-icon>schedule</mat-icon>
+                {{ formatDate(task.dueDate) }}
+              </span>
+              <span class="assigned-to">
+                <mat-icon>person</mat-icon>
+                {{ task.assignedTo }}
+              </span>
+            </div>
+            
+            <div class="task-tags" *ngIf="task.tags && task.tags.length > 0">
+              <mat-chip *ngFor="let tag of task.tags" class="tag-chip">
+                {{ tag }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="todoTasks.length === 0" class="empty-state">
+          <mat-icon>checklist</mat-icon>
+          <p>No tasks in To Do</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="kanban-column">
+      <div class="column-header in-progress">
+        <h3>In Progress</h3>
+        <span class="task-count">{{ inProgressTasks.length }}</span>
+      </div>
+      <div 
+        class="task-list" 
+        cdkDropList 
+        id="in-progress-container"
+        [cdkDropListData]="inProgressTasks"
+        (cdkDropListDropped)="onTaskDrop($event)"
+        cdkDropListSortingDisabled="false">
+        
+        <div 
+          *ngFor="let task of inProgressTasks" 
+          class="task-card"
+          cdkDrag
+          [cdkDragData]="task"
+          (click)="openTaskDialog(task)">
+          
+          <div class="task-header">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <mat-chip [color]="getPriorityColor(task.priority)" selected>
+              {{ task.priority }}
+            </mat-chip>
+          </div>
+          
+          <p class="task-description">{{ task.description }}</p>
+          
+          <div class="task-footer">
+            <div class="task-meta">
+              <span class="due-date" [class.overdue]="isOverdue(task)">
+                <mat-icon>schedule</mat-icon>
+                {{ formatDate(task.dueDate) }}
+              </span>
+              <span class="assigned-to">
+                <mat-icon>person</mat-icon>
+                {{ task.assignedTo }}
+              </span>
+            </div>
+            
+            <div class="task-tags" *ngIf="task.tags && task.tags.length > 0">
+              <mat-chip *ngFor="let tag of task.tags" class="tag-chip">
+                {{ tag }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="inProgressTasks.length === 0" class="empty-state">
+          <mat-icon>work</mat-icon>
+          <p>No tasks in progress</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="kanban-column">
+      <div class="column-header done">
+        <h3>Done</h3>
+        <span class="task-count">{{ doneTasks.length }}</span>
+      </div>
+      <div 
+        class="task-list" 
+        cdkDropList 
+        id="done-container"
+        [cdkDropListData]="doneTasks"
+        (cdkDropListDropped)="onTaskDrop($event)"
+        cdkDropListSortingDisabled="false">
+        
+        <div 
+          *ngFor="let task of doneTasks" 
+          class="task-card completed"
+          cdkDrag
+          [cdkDragData]="task"
+          (click)="openTaskDialog(task)">
+          
+          <div class="task-header">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <mat-icon class="completed-icon">check_circle</mat-icon>
+          </div>
+          
+          <p class="task-description">{{ task.description }}</p>
+          
+          <div class="task-footer">
+            <div class="task-meta">
+              <span class="due-date">
+                <mat-icon>schedule</mat-icon>
+                {{ formatDate(task.dueDate) }}
+              </span>
+              <span class="assigned-to">
+                <mat-icon>person</mat-icon>
+                {{ task.assignedTo }}
+              </span>
+            </div>
+            
+            <div class="task-tags" *ngIf="task.tags && task.tags.length > 0">
+              <mat-chip *ngFor="let tag of task.tags" class="tag-chip">
+                {{ tag }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="doneTasks.length === 0" class="empty-state">
+          <mat-icon>check_circle</mat-icon>
+          <p>No completed tasks</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

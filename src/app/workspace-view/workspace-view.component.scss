@@ -1,0 +1,172 @@
+.workspace-view-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.workspace-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: white;
+
+  .back-button {
+    margin-right: 16px;
+    color: white;
+  }
+
+  .workspace-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .workspace-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .workspace-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.view-tabs {
+  display: flex;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0 16px;
+
+  .tab-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+    color: #666;
+
+    &:hover {
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    &.active {
+      color: #2196f3;
+      border-bottom-color: #2196f3;
+      background-color: #f8f9fa;
+    }
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.workspace-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.content-area {
+  height: 100%;
+  overflow: hidden;
+}
+
+.loading-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0 0 16px 0;
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .workspace-toolbar {
+    .workspace-info {
+      .workspace-title {
+        font-size: 18px;
+      }
+
+      .workspace-subtitle {
+        font-size: 12px;
+      }
+    }
+
+    .toolbar-actions {
+      gap: 4px;
+    }
+  }
+
+  .view-tabs {
+    padding: 0 8px;
+
+    .tab-button {
+      padding: 12px 16px;
+      font-size: 14px;
+
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace-toolbar {
+    .workspace-info {
+      .workspace-title {
+        font-size: 16px;
+      }
+
+      .workspace-subtitle {
+        display: none; // Hide subtitle on very small screens
+      }
+    }
+  }
+
+  .view-tabs {
+    .tab-button {
+      padding: 10px 12px;
+      font-size: 13px;
+
+      span {
+        display: none; // Hide text on very small screens, show only icons
+      }
+    }
+  }
+}
+

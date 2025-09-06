@@ -1,0 +1,28 @@
+<div class="upload-container">
+  <h2 class="title">📄 Upload Meeting Transcript</h2>
+
+  <label class="file-input-label">
+    <input type="file" (change)="onFileSelected($event)" accept=".txt" hidden />
+    <span class="file-button">Choose .txt File</span>
+  </label>
+
+  <p *ngIf="selectedFile" class="file-name">Selected: {{ selectedFile.name }}</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <button class="upload-btn" (click)="upload()" [disabled]="loading || !selectedFile">
+    {{ loading ? 'Uploading...' : '🚀 Upload' }}
+  </button>
+
+  <div class="result-container" *ngIf="uploadResult">
+    <h3>📌 Summary</h3>
+    <p>{{ uploadResult.summary }}</p>
+
+    <h4>✅ Action Items</h4>
+    <ul>
+      <li *ngFor="let item of uploadResult.actionItems">{{ item }}</li>
+    </ul>
+
+    <h4>📝 Full Transcript</h4>
+    <pre class="transcript">{{ uploadResult.fullTranscript }}</pre>
+  </div>
+</div>

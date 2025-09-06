@@ -1,0 +1,99 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>SynergySphere</h1>
+    <p>AI-Powered Meeting Tracker & Project Management</p>
+  </div>
+
+  <div class="features-grid">
+    <mat-card class="feature-card primary">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>workspaces</mat-icon>
+        </div>
+        <h3>Workspaces</h3>
+        <p>Organize your projects and teams in dedicated workspaces</p>
+        <button mat-raised-button color="primary" routerLink="/dashboard">
+          Manage Workspaces
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>view_kanban</mat-icon>
+        </div>
+        <h3>Task Management</h3>
+        <p>Kanban-style task boards with drag-and-drop functionality</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>dashboard</mat-icon>
+        </div>
+        <h3>Project Dashboard</h3>
+        <p>Track progress with visual analytics and insights</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>upload_file</mat-icon>
+        </div>
+        <h3>AI Meeting Analysis</h3>
+        <p>Upload meeting transcripts and get AI-generated summaries</p>
+        <button mat-button routerLink="/upload-meeting">
+          Upload Meeting
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>notifications</mat-icon>
+        </div>
+        <h3>Real-time Notifications</h3>
+        <p>Stay updated with instant notifications and alerts</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>event_note</mat-icon>
+        </div>
+        <h3>Meeting Management</h3>
+        <p>Schedule and track meetings with automatic task creation</p>
+        <button mat-button routerLink="/meetings">
+          View Meetings
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+      <button mat-raised-button color="primary" routerLink="/dashboard">
+        <mat-icon>workspaces</mat-icon>
+        Manage Workspaces
+      </button>
+      <button mat-raised-button routerLink="/upload-meeting">
+        <mat-icon>upload_file</mat-icon>
+        Upload Meeting
+      </button>
+      <button mat-raised-button routerLink="/meetings">
+        <mat-icon>event_note</mat-icon>
+        View Meetings
+      </button>
+      <button mat-raised-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </div>
+  </div>
+</div>

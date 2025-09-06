@@ -1,0 +1,29 @@
+<mat-card>
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+      <mat-error *ngIf="loginForm.get('email')?.invalid">Valid email required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+      <mat-error *ngIf="loginForm.get('password')?.invalid">Password required</mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Login</button>
+  </form>
+
+  <!-- Google login button -->
+  <button mat-stroked-button color="primary" type="button" (click)="loginWithGoogle()" style="width: 100%; margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+    <img src="assets/google-logo.svg" alt="Google logo" style="width: 20px; height: 20px;" />
+    Continue with Google
+  </button>
+
+  <div style="margin-top: 1rem; text-align: center;">
+    <a routerLink="/forgot-password">Forgot Password?</a> |
+    <a routerLink="/signup">Create Account</a>
+  </div>
+</mat-card>

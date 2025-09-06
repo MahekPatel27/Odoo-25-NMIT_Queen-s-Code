@@ -1,0 +1,85 @@
+<div class="workspace-view-container">
+  <!-- Top Navigation -->
+  <mat-toolbar class="workspace-toolbar" [style.background-color]="getWorkspaceColor()">
+    <button mat-icon-button (click)="goBackToWorkspaces()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    
+    <div class="workspace-info">
+      <h1 class="workspace-title">{{ workspace?.name || 'Loading...' }}</h1>
+      <span class="workspace-subtitle">{{ workspace?.description }}</span>
+    </div>
+
+    <div class="toolbar-actions">
+      <app-notification-panel></app-notification-panel>
+      
+      <button mat-icon-button [matMenuTriggerFor]="workspaceMenu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      
+      <mat-menu #workspaceMenu="matMenu">
+        <button mat-menu-item (click)="switchView('kanban')">
+          <mat-icon>view_kanban</mat-icon>
+          Task Board
+        </button>
+        <button mat-menu-item (click)="switchView('dashboard')">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+
+  <!-- View Tabs -->
+  <div class="view-tabs">
+    <button 
+      mat-button 
+      [class.active]="currentView === 'kanban'"
+      (click)="switchView('kanban')"
+      class="tab-button">
+      <mat-icon>view_kanban</mat-icon>
+      Task Board
+    </button>
+    <button 
+      mat-button 
+      [class.active]="currentView === 'dashboard'"
+      (click)="switchView('dashboard')"
+      class="tab-button">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </button>
+  </div>
+
+  <!-- Content Area -->
+  <div class="workspace-content">
+    <div *ngIf="isLoading" class="loading-state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading workspace...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error }}</p>
+      <button mat-raised-button color="primary" (click)="loadWorkspace()">
+        Retry
+      </button>
+    </div>
+
+    <div *ngIf="workspace && !isLoading && !error" class="content-area">
+      <!-- Kanban Board View -->
+      <app-kanban-board 
+        *ngIf="currentView === 'kanban'"
+        [workspaceId]="workspaceId"
+        [workspace]="workspace">
+      </app-kanban-board>
+
+      <!-- Project Dashboard View -->
+      <app-project-dashboard 
+        *ngIf="currentView === 'dashboard'"
+        [workspaceId]="workspaceId"
+        [workspace]="workspace">
+      </app-project-dashboard>
+    </div>
+  </div>
+</div>
+
